@@ -1,0 +1,19 @@
+FROM ./qwen-1.5b-fc.gguf
+
+# 强制让模型输出 JSON，不跑题
+TEMPLATE """
+Below is a user query. 
+Extract structured information according to the model's learned patterns.
+Respond ONLY with valid JSON.
+Do NOT output extra commentary.
+
+User: {{ .Prompt }}
+
+Assistant:
+"""
+
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER top_k 20
+PARAMETER num_ctx 4096
+PARAMETER stop "<|im_end|>"

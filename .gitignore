@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual env
+.env
+.venv/
+*.egg-info/
+
+# Base models (不要上传)
+qwen1.5b/
+qwen2.5/
+merged_model*/
+merged_model_1.5b*/
+*.safetensors
+*.bin
+*.pt
+
+# LoRA checkpoints (可选)
+output_lora/checkpoint*/
+output_lora_1.5b/checkpoint*/
+
+# GGUF（可选上传）
+*.gguf
+
+# IDE
+.vscode/
+.idea/
